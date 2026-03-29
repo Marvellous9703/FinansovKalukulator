@@ -1,0 +1,62 @@
+﻿@model FinansovKalkulator.Models.LeasingInputModel
+
+@{
+    ViewData["Title"] = "Лизингов калкулатор";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm p-4">
+            <h2 class="mb-3 text-center">Лизингов калкулатор</h2>
+            <p class="text-muted text-center">
+                Въведете цена на актива, първоначална вноска, срок и лихва.
+            </p>
+
+            <form asp-action="Index" method="post">
+                <div class="mb-3">
+                    <label asp-for="AssetPrice" class="form-label">Цена на актива</label>
+                    <input asp-for="AssetPrice" class="form-control" />
+                    <span asp-validation-for="AssetPrice" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DownPayment" class="form-label">Първоначална вноска</label>
+                    <input asp-for="DownPayment" class="form-control" />
+                    <span asp-validation-for="DownPayment" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Months" class="form-label">Срок в месеци</label>
+                    <input asp-for="Months" class="form-control" />
+                    <span asp-validation-for="Months" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AnnualInterestRate" class="form-label">Годишна лихва (%)</label>
+                    <input asp-for="AnnualInterestRate" class="form-control" />
+                    <span asp-validation-for="AnnualInterestRate" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Изчисли</button>
+                </div>
+            </form>
+        </div>
+
+        @if (ViewBag.Result != null)
+        {
+            <div class="card shadow-sm p-4 mt-4">
+                <h3 class="mb-3">Резултат</h3>
+                <p><strong>Финансирана сума:</strong> @ViewBag.Result.FinancedAmount лв.</p>
+                <p><strong>Месечна вноска:</strong> @ViewBag.Result.MonthlyPayment лв.</p>
+                <p><strong>Общо плащане:</strong> @ViewBag.Result.TotalPayment лв.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

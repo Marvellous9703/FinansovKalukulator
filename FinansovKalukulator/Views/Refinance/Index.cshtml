@@ -1,0 +1,76 @@
+﻿@model FinansovKalkulator.Models.RefinanceInputModel
+
+@{
+    ViewData["Title"] = "Рефинансиране";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm p-4">
+            <h2 class="mb-3 text-center">Калкулатор за рефинансиране</h2>
+            <p class="text-muted text-center">
+                Сравнете стария кредит с нов вариант за рефинансиране.
+            </p>
+
+            <form asp-action="Index" method="post">
+                <div class="mb-3">
+                    <label asp-for="RemainingAmount" class="form-label">Оставаща сума</label>
+                    <input asp-for="RemainingAmount" class="form-control" />
+                    <span asp-validation-for="RemainingAmount" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="RemainingMonths" class="form-label">Оставащ срок (месеци)</label>
+                    <input asp-for="RemainingMonths" class="form-control" />
+                    <span asp-validation-for="RemainingMonths" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="OldInterestRate" class="form-label">Стара годишна лихва (%)</label>
+                    <input asp-for="OldInterestRate" class="form-control" />
+                    <span asp-validation-for="OldInterestRate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NewInterestRate" class="form-label">Нова годишна лихва (%)</label>
+                    <input asp-for="NewInterestRate" class="form-control" />
+                    <span asp-validation-for="NewInterestRate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NewMonths" class="form-label">Нов срок (месеци)</label>
+                    <input asp-for="NewMonths" class="form-control" />
+                    <span asp-validation-for="NewMonths" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Fees" class="form-label">Такси</label>
+                    <input asp-for="Fees" class="form-control" />
+                    <span asp-validation-for="Fees" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Изчисли</button>
+                </div>
+            </form>
+        </div>
+
+        @if (ViewBag.Result != null)
+        {
+            <div class="card shadow-sm p-4 mt-4">
+                <h3 class="mb-3">Резултат</h3>
+                <p><strong>Стара месечна вноска:</strong> @ViewBag.Result.OldMonthlyPayment лв.</p>
+                <p><strong>Нова месечна вноска:</strong> @ViewBag.Result.NewMonthlyPayment лв.</p>
+                <p><strong>Общо плащане по стария вариант:</strong> @ViewBag.Result.OldTotalPayment лв.</p>
+                <p><strong>Общо плащане по новия вариант:</strong> @ViewBag.Result.NewTotalPayment лв.</p>
+                <p><strong>Спестяване:</strong> @ViewBag.Result.Savings лв.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

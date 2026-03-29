@@ -1,0 +1,57 @@
+﻿@model FinansovKalkulator.Models.LoanInputModel
+
+@{
+    ViewData["Title"] = "Кредитен калкулатор";
+}
+
+<div class="calculator-wrapper">
+    <div class="card p-4 p-md-5">
+        <h2 class="page-title">Кредитен калкулатор</h2>
+        <p class="page-subtitle">
+            Въведете сума, срок и годишна лихва, за да изчислите месечната вноска.
+        </p>
+
+        <form asp-action="Index" method="post">
+            <div class="mb-3">
+                <label asp-for="LoanAmount" class="form-label">Сума на кредита</label>
+                <input asp-for="LoanAmount" class="form-control" type="number" step="0.01" placeholder="например 10000" />
+                <small class="text-muted">Въведете сумата на кредита в лева.</small>
+                <span asp-validation-for="LoanAmount" class="text-danger d-block mt-1"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Months" class="form-label">Срок в месеци</label>
+                <input asp-for="Months" class="form-control" type="number" placeholder="например 12" />
+                <small class="text-muted">Въведете срока на кредита в месеци.</small>
+                <span asp-validation-for="Months" class="text-danger d-block mt-1"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="AnnualInterestRate" class="form-label">Годишна лихва (%)</label>
+                <input asp-for="AnnualInterestRate" class="form-control" type="number" step="0.01" placeholder="например 4.44" />
+                <small class="text-muted">Можете да използвате стойности като 4.44.</small>
+                <span asp-validation-for="AnnualInterestRate" class="text-danger d-block mt-1"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Изчисли</button>
+            </div>
+        </form>
+    </div>
+
+    @if (ViewBag.Result != null)
+    {
+        <div class="card p-4 p-md-5 mt-4 result-card">
+            <h3 class="mb-4">Резултат</h3>
+            <p><strong>Месечна вноска:</strong> <span class="result-value">@ViewBag.Result.MonthlyPayment лв.</span></p>
+            <p><strong>Общо плащане:</strong> <span class="result-value">@ViewBag.Result.TotalPayment лв.</span></p>
+            <p><strong>Обща лихва:</strong> <span class="result-value">@ViewBag.Result.TotalInterest лв.</span></p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

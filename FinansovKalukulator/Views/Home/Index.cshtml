@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+}
+
+<div class="calculator-wrapper">
+    <div class="card p-5 text-center">
+        <h1 class="display-5 fw-bold">Финансов калкулатор</h1>
+        <p class="lead text-muted mt-3">
+            Уеб приложение за изчисляване на кредит, рефинансиране и лизинг.
+        </p>
+
+        <div class="mt-4 d-flex flex-column flex-md-row gap-3 justify-content-center">
+            <a asp-controller="Loan" asp-action="Index" class="btn btn-primary">Кредитен калкулатор</a>
+            <a asp-controller="Refinance" asp-action="Index" class="btn btn-primary">Рефинансиране</a>
+            <a asp-controller="Leasing" asp-action="Index" class="btn btn-primary">Лизинг</a>
+        </div>
+    </div>
+</div>
